@@ -1,0 +1,10 @@
+{
+  "model": "TS-Evolve-v1",
+  "model_type": "agentic",
+  "model_dtype": "float32",
+  "model_link": "None",
+  "code_link": "None",
+  "org": "zyx research",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
