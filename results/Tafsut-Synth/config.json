@@ -1,0 +1,10 @@
+{
+  "model": "Tafsut-Synth",
+  "model_type": "zero-shot",
+  "model_dtype": "float32",
+  "model_link": "https://huggingface.co/Tafsut-FM/tafsut-synth",
+  "code_link": "https://github.com/Tafsut-FM/tafsut/blob/19ac5f13cfbd09edcdb70dcfb86d9653bfb9a22f/examples/gift-eval-synth/tafsut-synth.ipynb",
+  "org": "Tafsut-FM (Huawei Fourier Research Center x EURECOM)",
+  "testdata_leakage": "No",
+  "replication_code_available": "Yes"
+}
