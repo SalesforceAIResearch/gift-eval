@@ -1,0 +1,10 @@
+{
+  "model": "PSK-Base",
+  "model_type": "agentic",
+  "model_dtype": "float32",
+  "model_link": "None",
+  "code_link": "None",
+  "org": "Dartmouth College",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
