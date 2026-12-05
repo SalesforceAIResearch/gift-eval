@@ -1,0 +1,10 @@
+{
+    "model": "Chronos-3 (Large)",
+    "model_type": "pretrained",
+    "model_dtype": "float16",
+    "model_link": "https://huggingface.co/amazon/chronos-3-large",
+    "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/chronos-3.ipynb",
+    "org": "Amazon",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
