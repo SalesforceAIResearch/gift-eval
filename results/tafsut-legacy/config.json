@@ -1,5 +1,5 @@
 {
-    "model": "tafsut",
+    "model": "tafsut-legacy",
     "model_type": "pretrained",
     "model_dtype": "float32",
     "model_link": "https://huggingface.co/Tafsut-FM/tafsut-univariate-base",
