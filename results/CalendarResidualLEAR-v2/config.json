@@ -1,0 +1,8 @@
+{
+  "model": "CalendarResidualLEAR-v2",
+  "model_type": "statistical",
+  "model_dtype": "float64",
+  "org": "Independent Researcher",
+  "testdata_leakage": "Yes",
+  "replication_code_available": "No"
+}
