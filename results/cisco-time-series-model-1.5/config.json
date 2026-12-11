@@ -1,0 +1,10 @@
+{
+  "model": "cisco-time-series-model-1.5",
+  "model_type": "zero-shot",
+  "model_dtype": "float32",
+  "model_link": "https://huggingface.co/cisco-ai/cisco-time-series-model-1.5",
+  "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/cisco-time-series-model-1.5.ipynb",
+  "org": "Cisco / Splunk",
+  "testdata_leakage": "No",
+  "replication_code_available": "Yes"
+}
