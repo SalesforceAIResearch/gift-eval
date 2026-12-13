@@ -1,0 +1,10 @@
+{
+    "model": "Axiomorph-Chronos2-v1",
+    "model_type": "pretrained",
+    "model_dtype": "bfloat16",
+    "model_link": "https://huggingface.co/axiomorph-research/Axiomorph-Chronos2-v1",
+    "code_link": "https://github.com/axiomorph-research/benchmarks/tree/main/time-series",
+    "org": "Axiomorph Research",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
