@@ -1,0 +1,10 @@
+{
+  "model": "CalendarResidualLEAR-v3",
+  "model_type": "fine-tuned",
+  "model_dtype": "float16",
+  "model_link": "https://github.com/1489925903qqcom/gift-eval/blob/ecfa44684dfd1c459f6301ba1a49f02ceef7e054/policy.json",
+  "code_link": "https://github.com/1489925903qqcom/gift-eval/tree/ecfa44684dfd1c459f6301ba1a49f02ceef7e054",
+  "org": "Independent Researcher",
+  "testdata_leakage": "No",
+  "replication_code_available": "Yes"
+}
