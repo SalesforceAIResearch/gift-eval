@@ -1,0 +1,10 @@
+{
+    "model": "LLDW",
+    "model_type": "agentic",
+    "model_dtype": "mixed (float16, bfloat16, float32)",
+    "model_link": "",
+    "code_link": "",
+    "org": "Longshine TODC",
+    "testdata_leakage": "No",
+    "replication_code_available": "No"
+}
