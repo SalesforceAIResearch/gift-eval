@@ -1,0 +1,10 @@
+{
+  "model": "NX-HEB-C3-DM-v4",
+  "model_type": "pretrained",
+  "model_dtype": "float32",
+  "model_link": "",
+  "code_link": "",
+  "org": "Stadelman",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
