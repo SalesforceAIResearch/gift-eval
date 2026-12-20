@@ -1,0 +1,10 @@
+{
+  "model": "Utopia-Base",
+  "model_type": "zero-shot",
+  "model_dtype": "bfloat16",
+  "model_link": "https://nplan.digital/",
+  "code_link": "",
+  "org": "NPLAN",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
