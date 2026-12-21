@@ -1,0 +1,10 @@
+{
+  "model": "Utopia-1.0-Base",
+  "model_type": "zero-shot",
+  "model_dtype": "bfloat16",
+  "model_link": "https://github.com/theylor999/Utopia",
+  "code_link": "",
+  "org": "Theylor Machado",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
