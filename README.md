@@ -25,8 +25,14 @@ To facilitate the effective pretraining and evaluation of foundation models, we 
 
 ## Update Log
 
+### 2026-12-25
+
+- We added **API** to **Replication Code** for evaluations that use a hosted forecasting service, including ensembles that call an API for some forecasts. Access may require credentials even when the evaluation code is public.
+- The leaderboard now opens with **Replication Code** set to **Yes** to give greater visibility to teams that share their models and replication code. By default, models appear in **Test leakage** groups ordered **No**, **Yes**, then **N/A**. Within each group, the lowest **MASE rank** appears first.
+- All models remain on the leaderboard. Choose **Select all** under **Replication Code** to include every submission. You can adjust the filters and click any column heading to change the sort order. Your choices carry across views and leave benchmark scores and ranks unchanged.
+
 ### 2025-10-17
-- Added new column: Replication Code to indicate whether the model's evaluation replication code is made available. This column is a binary indicator specifying whether the evaluation code is made available to the public by the submission author. The preferable way to share the evaluation code is to share a notebook in the GIFT-Eval github repository (as many previous submissions have done), but a standalone repo for the evaluation code is also acceptable as long as it is accessible to the public and the link is provided in the config.json file through the `code_link` field.
+- Introduced **Replication Code** with the original labels **Yes** and **No** to indicate whether submitters shared their evaluation code publicly.
 
 ### 2025-08-25
 - Added new model type: Zero-shot to distinguish between foundation model submissions that don't use training data of GIFT-Eval. Now models tagged with zero-shot indicate that the model is not trained on the GIFT-Eval training data. Test data leakage is still separately tracked with the TestData Leakage column. For a model be tagged as `zero-shot`, it must both not have test data leakage and not use any training split from GIFT-Eval. (You can check the [discussion](https://github.com/SalesforceAIResearch/gift-eval/discussions/47) that led to this change.)
@@ -138,10 +144,10 @@ Submit your results to the leaderboard by creating a pull request that adds your
     "model_type": "one of statistical, deep-learning, agentic, pretrained, fine-tuned or zero-shot",
     "model_dtype": "float32, etc.",
     "model_link": "To your HF model link, e.g., https://huggingface.co/amazon/chronos-t5-small",
-    "code_link": "To you replication code, e.g., https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/chronos.ipynb",
+    "code_link": "Link to your replication code, e.g., https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/chronos.ipynb",
     "org": "YOUR_ORG_NAME",
     "testdata_leakage": "one of Yes or No",
-    "replication_code_available": "one of Yes or No"
+    "replication_code_available": "one of Yes, API, or No"
 }
 ```
 
@@ -182,7 +188,7 @@ Submit your results to the leaderboard by creating a pull request that adds your
   A public link to your model (ideally on Hugging Face or another accessible hub).
 
 - **`code_link`**:
-  A public link to your replication code (ideally a notebook in this repo).
+  Link to your public evaluation code, preferably a notebook in this repository or a standalone public repository. Include the link for API clients too, if available.
 
 - **`org`**:  
   The organization or team submitting the model.
@@ -195,7 +201,21 @@ Submit your results to the leaderboard by creating a pull request that adds your
   > Models trained solely on our provided [training split](https://huggingface.co/datasets/Salesforce/GiftEval) do **not** count as leaking, since our train splits are carefully constructed using earlier horizons that do not overlap with the test set.
 
 - **`replication_code_available`**:
-  Indicates whether the evaluation code is made available to the public by the submission author. The preferable way to share the evaluation code is to share a notebook in the GIFT-Eval github repository (as many previous submissions have done), but a standalone repo for the evaluation code is also acceptable as long as it is accessible to the public and the link is provided in the config.json file through `code_link`.
+  Choose the label that describes how you generated the submitted forecasts.
+  - `Yes` — Your evaluation code is public and can reproduce the forecasts without a hosted inference API.
+  - `API` — Your evaluation used a hosted forecasting service, even if only one ensemble member called it. Use this label even when the client code is public or the service requires credentials.
+  - `No` — Your evaluation code is not public and you did not use a hosted inference API.
+
+  > **Note on reproducibility**
+  >
+  > The leaderboard maintainers have reproduced results for every model labeled **Yes**. They have also reproduced results for some models labeled **API** when submitters shared the required credentials. For details, search for the model name in the [GIFT-Eval pull requests on GitHub](https://github.com/SalesforceAIResearch/gift-eval/pulls?q=is%3Apr) and read the discussion on its submission.
+
+**For API submissions**, include the following details in your pull request description.
+
+- Name the forecasting service and model version you used. For ensembles, identify which members called the service.
+- State whether the service requires credentials and explain how maintainers can request evaluation access privately.
+
+Keep API keys and other credentials out of the pull request, notebooks, and submitted files.
 
 The final `all_results.csv` file should contain `98` lines (`1` header and `97`
 dataset configurations) and exactly `15` columns: `4` for dataset, model, domain
