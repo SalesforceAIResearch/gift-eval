@@ -1,0 +1,10 @@
+{
+    "model": "Axiomorph-Chronos-3-Base-v1",
+    "model_type": "pretrained",
+    "model_dtype": "float16",
+    "model_link": "https://huggingface.co/axiomorph-research/Axiomorph-Chronos-3-Base-v1",
+    "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/chronos-3.ipynb",
+    "org": "Axiomorph Research",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
