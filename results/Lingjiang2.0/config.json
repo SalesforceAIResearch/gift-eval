@@ -3,8 +3,8 @@
     "model_type": "zero-shot",
     "model_dtype": "float32",
     "model_link": "",
-    "code_link": "",
+    "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/AlibabaCloud-Lingjiang2-PublicCloud.ipynb",
     "org": "Alibaba Cloud",
     "testdata_leakage": "No",
-    "replication_code_available": "No"
+    "replication_code_available": "API"
 }

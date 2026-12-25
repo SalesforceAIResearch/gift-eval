@@ -6,5 +6,5 @@
     "model_link": "https://app.credence.continualist.ai",
     "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/Credence.ipynb",
     "testdata_leakage": "No",
-    "replication_code_available": "Yes"
+    "replication_code_available": "API"
 }

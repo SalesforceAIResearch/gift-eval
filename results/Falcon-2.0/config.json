@@ -6,5 +6,5 @@
     "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/falcon-2.ipynb",
     "org": "ant-intl",
     "testdata_leakage": "No",
-    "replication_code_available": "Yes"
+    "replication_code_available": "API"
 }
