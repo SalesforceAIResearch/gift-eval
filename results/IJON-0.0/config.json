@@ -1,0 +1,10 @@
+{
+  "model": "IJON-0.0",
+  "model_type": "zero-shot",
+  "model_dtype": "bfloat16",
+  "model_link": "https://huggingface.co/forecast-intelligence-labs/IJON-0.0",
+  "code_link": "",
+  "org": "Forecast Intelligence Labs",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
