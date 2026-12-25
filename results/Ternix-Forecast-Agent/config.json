@@ -1,0 +1,10 @@
+{
+  "model": "Ternix-Forecast-Agent",
+  "model_type": "agentic",
+  "model_dtype": "float32",
+  "model_link": "https://ternix.ai",
+  "code_link": "",
+  "org": "Ternix AI",
+  "testdata_leakage": "No",
+  "replication_code_available": "No"
+}
