@@ -1,5 +1,5 @@
 {
-  "model": "Acto-Agent-1",
+  "model": "Acto-Agent-1.1",
   "model_type": "agentic",
   "model_dtype": "float32",
   "model_link": "https://actionbasis.com/acto-1/",
