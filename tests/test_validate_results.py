@@ -89,11 +89,20 @@ def test_all_documented_model_types_are_valid(
     assert validate_submission(submission_dir) == []
 
 
+@pytest.mark.parametrize("label", ["Yes", "API", "No"])
+def test_replication_code_labels_are_valid(tmp_path: Path, label: str) -> None:
+    submission_dir = make_submission(tmp_path)
+    update_config(submission_dir, replication_code_available=label)
+
+    assert validate_submission(submission_dir) == []
+
+
 @pytest.mark.parametrize(
     ("updates", "message"),
     [
         ({"model_type": "foundation"}, "model_type must be one of"),
         ({"testdata_leakage": "false"}, "testdata_leakage must be one of"),
+        ({"testdata_leakage": "API"}, "testdata_leakage must be one of"),
         (
             {"replication_code_available": "N/A"},
             "replication_code_available must be one of",

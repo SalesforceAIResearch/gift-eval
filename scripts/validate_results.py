@@ -64,7 +64,10 @@ VALID_MODEL_TYPES = {
     "fine-tuned",
     "zero-shot",
 }
-VALID_YES_NO = {"Yes", "No"}
+VALID_CONFIG_LABELS = {
+    "testdata_leakage": {"Yes", "No"},
+    "replication_code_available": {"Yes", "API", "No"},
+}
 FOLDER_NAME_EXCEPTIONS = {
     # A slash cannot be represented inside a single filesystem folder name.
     "STRIDE w/ Synapse": "STRIDE_w_Synapse",
@@ -95,11 +98,11 @@ def _load_config(config_path: Path, errors: list[str]) -> dict[str, Any] | None:
             f"got {model_type!r}"
         )
 
-    for field in ("testdata_leakage", "replication_code_available"):
+    for field, allowed in VALID_CONFIG_LABELS.items():
         value = config.get(field)
-        if value not in VALID_YES_NO:
+        if not isinstance(value, str) or value not in allowed:
             errors.append(
-                f"config.json {field} must be one of {sorted(VALID_YES_NO)}; "
+                f"config.json {field} must be one of {sorted(allowed)}; "
                 f"got {value!r}"
             )
 
