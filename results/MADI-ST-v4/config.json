@@ -1,7 +1,7 @@
 {
-    "model": "MADI-ST-v2",
+    "model": "MADI-ST-v4",
     "model_type": "agentic",
-    "model_dtype": "mixed (float16/float32, float64 aggregation)",
+    "model_dtype": "mixed (float16/bfloat16/float32, float64 aggregation)",
     "model_link": "",
     "code_link": "",
     "org": "MADI",
