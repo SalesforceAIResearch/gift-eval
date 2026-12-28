@@ -25,6 +25,11 @@ To facilitate the effective pretraining and evaluation of foundation models, we 
 
 ## Update Log
 
+### 2026-12-28
+
+- Models with exactly equal MASE or CRPS on a task now share the average of the positions they occupy. Previously, alphabetical order broke ties. Some leaderboard ranks changed, while the submitted scores stayed the same.
+- Submissions now require both MASE and CRPS for every dataset configuration. The leaderboard no longer fills missing ranking metrics with a column average. See [issue #305](https://github.com/SalesforceAIResearch/gift-eval/issues/305).
+
 ### 2026-12-25
 
 - We added **API** to **Replication Code** for evaluations that use a hosted forecasting service, including ensembles that call an API for some forecasts. Access may require credentials even when the evaluation code is public.
@@ -220,6 +225,10 @@ Keep API keys and other credentials out of the pull request, notebooks, and subm
 The final `all_results.csv` file should contain `98` lines (`1` header and `97`
 dataset configurations) and exactly `15` columns: `4` for dataset, model, domain
 and num_variates and `11` for the evaluation metrics.
+
+Every row must include finite, non-negative values for both
+`eval_metrics/MASE[0.5]` (MASE) and `eval_metrics/mean_weighted_sum_quantile_loss`
+(CRPS). You may leave other metric cells blank when the metric is undefined.
 
 Before opening a pull request, validate your submission from the repository root:
 

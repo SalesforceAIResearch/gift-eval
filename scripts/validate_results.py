@@ -50,6 +50,10 @@ EXPECTED_COLUMNS = (
 METRIC_COLUMNS = tuple(
     column for column in EXPECTED_COLUMNS if column.startswith("eval_metrics/")
 )
+RANKING_METRICS = {
+    "eval_metrics/MASE[0.5]",
+    "eval_metrics/mean_weighted_sum_quantile_loss",
+}
 REQUIRED_CONFIG_FIELDS = (
     "model",
     "model_type",
@@ -216,6 +220,10 @@ def _validate_rows(
         for column in METRIC_COLUMNS:
             value = row[column]
             if not value.strip():
+                if column in RANKING_METRICS:
+                    errors.append(
+                        f"all_results.csv line {line_number} {column} must not be blank"
+                    )
                 continue
             try:
                 number = float(value)

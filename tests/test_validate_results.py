@@ -171,9 +171,24 @@ def test_integer_valued_float_num_variates_is_valid(tmp_path: Path) -> None:
     assert validate_submission(submission_dir) == []
 
 
-def test_empty_metric_value_is_allowed(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "column",
+    ["eval_metrics/MASE[0.5]", "eval_metrics/mean_weighted_sum_quantile_loss"],
+)
+@pytest.mark.parametrize("value", ["", "  "])
+def test_blank_ranking_metric_fails(tmp_path: Path, column: str, value: str) -> None:
+    submission_dir = make_submission(tmp_path)
+    update_csv_cell(submission_dir, 2, column, value)
+
+    assert validate_submission(submission_dir) == [
+        f"all_results.csv line 3 {column} must not be blank"
+    ]
+
+
+def test_empty_optional_metrics_are_allowed(tmp_path: Path) -> None:
     submission_dir = make_submission(tmp_path)
     update_csv_cell(submission_dir, 2, "eval_metrics/MAPE[0.5]", "")
+    update_csv_cell(submission_dir, 3, "eval_metrics/MSIS", "")
 
     assert validate_submission(submission_dir) == []
 
