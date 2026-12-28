@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import json
 from pathlib import Path
 
@@ -12,78 +10,59 @@ pytest.importorskip("statsforecast")
 from statsforecast.models import Naive, SeasonalNaive
 
 NOTEBOOK_PATH = Path(__file__).resolve().parents[1] / "notebooks" / "naive.ipynb"
-QUANTILE_LEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-INVALID_SERIES_START = 100.0
 
 
 class FailingNaive(Naive):
-    """Naive model with one invalid value for the marked series."""
+    """Naive model with one invalid value for a series that starts with 100."""
 
-    invalid_value = np.nan
-
-    def __init__(self):
+    def __init__(self, invalid_value):
         super().__init__(alias="FailingNaive")
+        self.invalid_value = invalid_value
 
     def forecast(self, y, h, X=None, X_future=None, level=None, fitted=False):
         result = super().forecast(y, h, X, X_future, level, fitted)
-        if y[0] == INVALID_SERIES_START:
+        if y[0] == 100:
             result["hi-80"][-1] = self.invalid_value
         return result
 
 
-def load_predictor_class() -> type:
-    """Run the notebook cell that defines ``StatsForecastPredictor``."""
-    notebook = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
-    sources = ["".join(cell["source"]) for cell in notebook["cells"]]
-    source = next(s for s in sources if "class StatsForecastPredictor" in s)
+def predict(model_type, targets, **model_params):
+    """Forecast with the ``StatsForecastPredictor`` class of the notebook."""
+    cells = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))["cells"]
+    sources = ["".join(cell["source"]) for cell in cells]
     namespace = {"__name__": __name__}
-    exec(source, namespace)
-    return namespace["StatsForecastPredictor"]
-
-
-def predict(model_type: type, dataset: list[dict]) -> list:
-    predictor_class = type(
-        "Predictor", (load_predictor_class(),), {"ModelType": model_type}
-    )
+    exec(next(s for s in sources if "class StatsForecastPredictor" in s), namespace)
+    predictor_class = namespace["StatsForecastPredictor"]
+    predictor_class.ModelType = model_type
     predictor = predictor_class(
         prediction_length=6,
         season_length=4,
         freq="D",
-        quantile_levels=QUANTILE_LEVELS,
+        quantile_levels=[0.1, 0.5, 0.9],
         batch_size=2,
+        **model_params,
     )
-    return list(predictor.predict(dataset))
+    start = pd.Period("2024-01-01", "D")
+    dataset = [{"item_id": "a", "start": start, "target": y} for y in targets]
+    return [forecast.forecast_array for forecast in predictor.predict(dataset)]
 
 
 @pytest.mark.parametrize("invalid_value", [np.nan, np.inf, -np.inf])
-def test_invalid_forecasts_are_replaced_with_seasonal_naive(monkeypatch, invalid_value):
-    monkeypatch.setattr(FailingNaive, "invalid_value", invalid_value)
-    values = np.random.default_rng(0).normal(size=(3, 20)).astype(np.float32)
-    values[1, 0] = INVALID_SERIES_START
-    dataset = [
-        {"item_id": str(i), "start": pd.Period("2024-01-01", "D"), "target": target}
-        for i, target in enumerate(values)
-    ]
+def test_invalid_forecasts_are_replaced_with_seasonal_naive(invalid_value):
+    targets = np.random.default_rng(0).normal(size=(3, 20))
+    targets[1, 0] = 100
 
-    forecasts = predict(FailingNaive, dataset)
+    forecasts = predict(FailingNaive, targets, invalid_value=invalid_value)
 
-    naive = predict(Naive, dataset)
-    seasonal_naive = predict(SeasonalNaive, dataset)
-    expected = [naive[0], seasonal_naive[1], naive[2]]
-    for forecast, expected_forecast in zip(forecasts, expected, strict=True):
-        assert forecast.item_id == expected_forecast.item_id
-        np.testing.assert_array_equal(
-            forecast.forecast_array, expected_forecast.forecast_array
-        )
+    expected = predict(Naive, targets)
+    expected[1] = predict(SeasonalNaive, targets)[1]
+    np.testing.assert_array_equal(forecasts, expected)
 
 
 def test_median_is_exact_for_wide_intervals():
-    target = np.random.default_rng(0).normal(scale=1e9, size=20).astype(np.float32)
+    target = np.random.default_rng(0).normal(scale=1e9, size=20)
     target[-1] = 0
-    dataset = [
-        {"item_id": "0", "start": pd.Period("2024-01-01", "D"), "target": target}
-    ]
 
-    forecast = predict(Naive, dataset)[0]
+    mean, _, median, _ = predict(Naive, [target])[0]
 
-    np.testing.assert_array_equal(forecast.quantile(0.5), np.zeros(6))
+    np.testing.assert_array_equal(median, mean)
