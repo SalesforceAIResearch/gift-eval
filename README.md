@@ -27,7 +27,8 @@ To facilitate the effective pretraining and evaluation of foundation models, we 
 
 ### 2026-12-28
 
-- Models with exactly equal MASE or CRPS on a task now share the average of the positions they occupy. Previously, alphabetical order broke ties. Some leaderboard ranks changed, while the submitted scores stayed the same.
+- Models with exactly equal MASE or CRPS on a task now share the average of the positions they occupy. Previously, alphabetical order broke ties.
+- Across all 211 submissions at the time of the correction, 5 models changed position in the overall MASE ranking and 6 in the overall CRPS ranking. The largest move was two places. The top 10 for each metric and all submitted scores remained unchanged.
 - Submissions now require both MASE and CRPS for every dataset configuration. The leaderboard no longer fills missing ranking metrics with a column average. See [issue #305](https://github.com/SalesforceAIResearch/gift-eval/issues/305).
 
 ### 2026-12-25
