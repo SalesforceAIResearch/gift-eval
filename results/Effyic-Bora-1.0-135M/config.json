@@ -3,7 +3,7 @@
     "model_type": "pretrained",
     "model_dtype": "bfloat16",
     "model_link": "https://huggingface.co/chenguanqiao55/Effyic-Bora-1.0",
-    "code_link": "https://github.com/GuanqiaoChen/Effyic-Bora/tree/bc32402e9d4bb10465b4e13ba3e4eb5e16e86517",
+    "code_link": "https://github.com/GuanqiaoChen/Effyic-Bora/tree/63a7bdc91b03025ca3bf038110b79496ad4a54c9",
     "org": "Effyic (Guanqiao Chen)",
     "testdata_leakage": "No",
     "replication_code_available": "Yes"
