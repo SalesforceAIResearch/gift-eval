@@ -1,0 +1,10 @@
+{
+    "model": "TydFlow-1.0-Small",
+    "model_type": "pretrained",
+    "model_dtype": "bfloat16",
+    "model_link": "https://huggingface.co/chenguanqiao55/TydFlow-1.0",
+    "code_link": "https://github.com/GuanqiaoChen/TydFlow/tree/08b09f348a37c9f7b536bffcf5c203bf01b6a1df",
+    "org": "Effyic",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
