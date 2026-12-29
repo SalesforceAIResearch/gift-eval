@@ -200,11 +200,13 @@ Submit your results to the leaderboard by creating a pull request that adds your
   The organization or team submitting the model.
 
 - **`testdata_leakage`**:
-  Indicates whether the model has been trained on data that overlaps with our test datasets.
+  Indicates whether the model has been trained on data that overlaps with our test datasets, or whether test set performance was used to tune, select or route models.
 
   > **Important:** We only consider leakage into the **test** split of the GIFT-Eval benchmark.  
   > If your training data includes any dataset that is part of our test corpus it must be labeled as `Yes`.  
   > Models trained solely on our provided [training split](https://huggingface.co/datasets/Salesforce/GiftEval) do **not** count as leaking, since our train splits are carefully constructed using earlier horizons that do not overlap with the test set.
+  >
+  > Using test set performance to choose hyperparameters, models or routing also counts as leakage, even if no model was trained on test data. This includes the published test scores of other submissions. Make these choices on the validation split instead.
 
 - **`replication_code_available`**:
   Choose the label that describes how you generated the submitted forecasts.
