@@ -1,0 +1,10 @@
+{
+  "model": "SeqFM-25M",
+  "model_type": "zero-shot",
+  "model_dtype": "bfloat16",
+  "model_link": "https://huggingface.co/init-grupa/SeqFM-25M",
+  "code_link": "https://github.com/INIT-hr/SeqFM/blob/main/eval/gift_eval/run_gift_eval.py",
+  "org": "INIT Grupa",
+  "testdata_leakage": "No",
+  "replication_code_available": "Yes"
+}
