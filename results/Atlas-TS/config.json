@@ -1,0 +1,10 @@
+{
+    "model": "Atlas-TS",
+    "model_type": "deep-learning",
+    "model_dtype": "float32",
+    "model_link": "https://github.com/paradoxailab/paradox-world-model/tree/main/gift-eval",
+    "code_link": "https://github.com/paradoxailab/paradox-world-model/blob/main/gift-eval/atlas_ts_gifteval.ipynb",
+    "org": "ParadoxAI Lab",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
