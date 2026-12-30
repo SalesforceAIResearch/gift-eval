@@ -1,0 +1,10 @@
+{
+    "model": "AION (Small)",
+    "model_type": "pretrained",
+    "model_dtype": "bfloat16",
+    "model_link": "https://huggingface.co/tablinum/aion-small",
+    "code_link": "https://pypi.org/project/aion-forecast/",
+    "org": "Tablinum",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
