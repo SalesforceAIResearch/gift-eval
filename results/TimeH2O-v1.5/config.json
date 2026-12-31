@@ -1,0 +1,10 @@
+{
+    "model": "TimeH2O-v1.5",
+    "model_type": "pretrained",
+    "model_dtype": "float32",
+    "model_link": "https://huggingface.co/h2oai/timeh2o-v1.5",
+    "code_link": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/timeh2o_v1_5.ipynb",
+    "org": "H2O.ai",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
