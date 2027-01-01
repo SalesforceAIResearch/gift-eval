@@ -1,0 +1,10 @@
+{
+    "model": "TimeSSM-2",
+    "model_type": "pretrained",
+    "model_dtype": "float32",
+    "model_link": "https://huggingface.co/IUseAMouse/TimeSSM-2",
+    "code_link": "https://github.com/IUseAMouse/TimeSSM/blob/timessm-2/scripts/evaluate_gift.py",
+    "org": "Yvann Vincent",
+    "testdata_leakage": "No",
+    "replication_code_available": "Yes"
+}
