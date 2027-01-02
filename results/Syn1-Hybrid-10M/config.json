@@ -1,0 +1,10 @@
+{
+  "model": "Syn1-Hybrid-10M",
+  "model_type": "zero-shot",
+  "model_dtype": "float32",
+  "model_link": "https://huggingface.co/ravlad/Syn1-Hybrid-10M",
+  "code_link": "https://huggingface.co/ravlad/Syn1-Hybrid-10M/blob/main/gift_eval_reproduce.ipynb",
+  "org": "Syn Research",
+  "testdata_leakage": "No",
+  "replication_code_available": "Yes"
+}
